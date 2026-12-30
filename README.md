@@ -1,220 +1,266 @@
 <div align="center">
 
-<img src="docs/icon.png" alt="Ícone do RemoteView: um monitor com um cursor sobre fundo azul" width="128" height="128">
+<img src="docs/icon.png" alt="RemoteView icon: a monitor with a cursor on a blue background" width="128" height="128">
 
 # RemoteView
 
-**Acesse e controle outro computador da sua casa ou do seu escritório, direto pela rede local.**
+**Access and control another computer at home or in the office, directly over the local network.**
 
-Sem conta, sem cadastro e sem servidor na internet.
+No account, no sign-up, and no internet server.
 
 ![Windows 10](https://img.shields.io/badge/Windows-10-0E8EE9)
 ![.NET 8](https://img.shields.io/badge/.NET-8-512BD4)
 ![C#](https://img.shields.io/badge/C%23-WinForms-239120)
 
-[Recursos](#recursos) · [Como usar](#como-usar) · [Modo host](#modo-host) · [Compilar](#compilar) · [Problemas comuns](#problemas-comuns) · [Segurança](#seguranca)
+[Features](#features) · [How to use](#how-to-use) · [Internal key](#internal-key) · [Host mode](#host-mode) · [Build](#build) · [Troubleshooting](#troubleshooting) · [Security](#security)
 
 </div>
 
 ---
 
-O RemoteView é um aplicativo de acesso remoto para Windows. Você abre o mesmo programa nos dois computadores, escolhe o outro na lista e pronto: a tela dele aparece na sua frente, e você usa o mouse e o teclado como se estivesse lá.
+RemoteView is a remote access app for Windows. Open the same program on both computers, pick the other one from the list, and its screen appears in front of you. You use the mouse and keyboard as if you were sitting there.
 
-<a id="recursos"></a>
+<a id="features"></a>
 
-## ✨ Recursos
+## ✨ Features
 
-- 🖱️ **Controle completo** com mouse, rolagem e teclado.
-- 🔎 **Descoberta automática** dos computadores disponíveis na rede.
-- ⚡ **Transmissão leve:** só as partes da tela que mudaram são enviadas.
-- 🔤 **Texto nítido:** o que fica parado na tela ganha mais qualidade logo em seguida.
-- 🎛️ **Ajustes durante a sessão** de qualidade, velocidade e escala, com a taxa de quadros e o uso da rede em tempo real.
-- 🖥️ **Vários monitores:** compartilhe uma tela específica ou todas juntas.
-- 📋 **Área de transferência compartilhada** para copiar texto de um computador para o outro.
-- 📌 **Modo host**, que abre direto na bandeja do Windows.
-- 🛡️ **Firewall configurado sozinho:** o aplicativo libera as próprias portas no Firewall do Windows.
+- 🖱️ **Full control** with mouse, scrolling, and keyboard.
+- 🔎 **Automatic discovery** of available computers on the network.
+- ⚡ **Light streaming:** only the parts of the screen that changed are sent.
+- 🔤 **Sharp text:** areas that stay still get higher quality right after.
+- 🎛️ **In-session controls** for quality, speed, and scale, with live frame rate and network usage.
+- 🖥️ **Multiple monitors:** share one screen or all of them together.
+- 📋 **Shared clipboard** to copy text from one computer to the other.
+- 📌 **Host mode**, which opens straight to the Windows tray.
+- 🛡️ **Firewall set up automatically:** the app opens its own ports in Windows Firewall.
 
-## 📋 Antes de começar
+## 📋 Before you start
 
-- Dois computadores com **Windows 10**.
-- Os dois na **mesma rede local**, por cabo ou Wi-Fi.
-- Permissão de **administrador** nos dois.
-- A mesma versão do `RemoteView.exe` nos dois.
+- Two computers with **Windows 10**.
+- Both on the **same local network**, by cable or Wi-Fi.
+- **Administrator** permission on both.
+- The same version of `RemoteView.exe` on both.
+- The internal key, generated the first time the app is opened. It is **not included** in the repository or in the executable.
 
-<a id="como-usar"></a>
+<a id="how-to-use"></a>
 
-## 🚀 Como usar
+## 🚀 How to use
 
-### 1. Abra o aplicativo nos dois computadores
+### 1. Open the app on the first computer
 
-Dê dois cliques em `RemoteView.exe` e aceite o pedido de administrador do Windows. O computador já fica disponível na rede.
+Double-click `RemoteView.exe` and accept the Windows administrator prompt.
 
-### 2. Pareie os computadores (só na primeira vez)
+**On the first run, RemoteView generates the internal key by itself.** Until you open the app, that key does not exist. It is stored in the `RemoteView.key` file, in the same folder as the executable.
 
-O RemoteView usa uma **chave interna** para reconhecer os seus computadores. Os dois precisam ter a mesma chave.
+### 2. Pair the computers (first time only)
 
-1. No primeiro computador, clique em **Copiar chave interna**.
-2. Leve esse texto até o segundo computador e copie lá.
-3. No segundo computador, clique em **Colar chave interna**.
+RemoteView uses this **internal key** to recognize your computers. Both need the same key.
+
+1. On the first computer, click **Copiar chave interna**.
+2. Take that text to the second computer and copy it there.
+3. On the second computer, open `RemoteView.exe` and click **Colar chave interna**.
 
 > [!TIP]
-> Outro jeito: abra o aplicativo uma vez no primeiro computador e depois copie a pasta inteira para o segundo, incluindo o arquivo `RemoteView.key` que aparece ao lado do executável.
+> Another way: after opening the app once on the first computer, copy the whole folder to the second one, including the `RemoteView.key` file.
 
-### 3. Conecte
+### 3. Open the app on the second computer
 
-No computador de onde você vai controlar, escolha o outro em **Computadores disponíveis** e clique em **Conectar**. Também dá para dar dois cliques no nome ou digitar o nome ou o IP do computador.
+If you have not opened it yet, double-click `RemoteView.exe` on the second computer and accept the administrator prompt. Both computers are now available on the network.
 
-A janela principal vai para a bandeja nos dois computadores. Para abrir de novo, clique no ícone perto do relógio.
+### 4. Connect
 
-### Durante a sessão
+On the computer you will control from, choose the other one under **Computadores disponíveis** and click **Conectar**. You can also double-click the name, or type the computer name or IP.
 
-| Ação | Como fazer |
+The main window goes to the tray on both computers. To open it again, click the icon near the clock.
+
+### During the session
+
+| Action | How |
 | --- | --- |
-| Mostrar ou esconder os controles | Clique na seta azul no topo da tela |
-| Entrar ou sair da tela cheia | <kbd>F11</kbd> |
-| Sair da tela cheia | <kbd>Esc</kbd> |
-| Encerrar a sessão | **Desconectar**, nos controles |
+| Show or hide the controls | Click the blue arrow at the top of the screen |
+| Enter or leave full screen | <kbd>F11</kbd> |
+| Leave full screen | <kbd>Esc</kbd> |
+| End the session | **Desconectar**, in the controls |
 
-Cada clique em um dos botões abaixo passa para a próxima opção:
+Each click on the buttons below moves to the next option:
 
-| Controle | Opções | Padrão |
+| Control | Options | Default |
 | --- | --- | --- |
 | **Qualidade** | baixa, média, alta | baixa |
-| **Velocidade** | normal (15), alta (30), máxima (60 quadros/s) | alta |
+| **Velocidade** | normal (15), alta (30), máxima (60 fps) | alta |
 | **Escala** | 100%, 75%, 50% | 100% |
 
-Quando nada se mexe no outro computador, a barra mostra **Tela parada**. Isso é normal e economiza rede.
+When nothing moves on the other computer, the bar shows **Tela parada**. That is normal and saves network usage.
 
-<a id="modo-host"></a>
+<a id="internal-key"></a>
 
-## 📌 Modo host
+## 🔑 Internal key
 
-Para o computador que vai ficar esperando conexões, use o parâmetro `--host`. O aplicativo abre direto na bandeja, sem mostrar a janela.
+The key is **not on GitHub** and **does not come ready** inside `RemoteView.exe`. The app itself creates a random key the first time it is run.
+
+### Generate the key for the first time
+
+1. Put `RemoteView.exe` in a folder.
+2. Double-click it and accept the administrator prompt.
+3. Check that the `RemoteView.key` file appeared next to the executable. That file is the key.
+4. Click **Copiar chave interna** if you want to take the key to the other computer.
+
+If `RemoteView.key` does not exist yet, the app has not been opened in that folder.
+
+### Generate another key
+
+The app has no button to replace the key. To create a new one:
+
+1. Close RemoteView on both computers.
+2. Delete **every** copy of the old key:
+   - `RemoteView.key`, next to each `RemoteView.exe`
+   - `%LOCALAPPDATA%\RemoteView\internal.key`
+3. Open `RemoteView.exe` again on the first computer. It generates a new key.
+4. Click **Copiar chave interna**.
+5. On the second computer, open the app and click **Colar chave interna**.
+
+If any copy of the old key is left, the app reuses that key instead of creating another one.
+
+<a id="host-mode"></a>
+
+## 📌 Host mode
+
+For the computer that will wait for connections, use the `--host` argument. The app opens straight to the tray, without showing the window.
 
 ```powershell
 .\RemoteView.exe --host
 ```
 
-Para abrir com dois cliques, crie um arquivo chamado `RemoteView Host.cmd` na mesma pasta do executável, com este conteúdo:
+To open it with a double-click, create a file named `RemoteView Host.cmd` in the same folder as the executable, with this content:
 
 ```bat
 @echo off
 start "" "%~dp0RemoteView.exe" --host
 ```
 
-Nesse modo, fechar a janela só a esconde. Para encerrar o aplicativo, clique com o botão direito no ícone da bandeja e escolha **Sair**.
+In this mode, closing the window only hides it. To quit the app, right-click the tray icon and choose **Sair**.
 
-<a id="compilar"></a>
+<a id="build"></a>
 
-## 🛠️ Compilar
+## 🛠️ Build
 
-Você precisa do [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0). Na pasta do projeto, rode:
+You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0). In the project folder, run:
 
 ```powershell
 dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o publish
 ```
 
-O resultado é um único arquivo, `publish\RemoteView.exe`, que funciona mesmo em computadores sem o .NET instalado.
+The result is a single file, `publish\RemoteView.exe`, which works even on computers without .NET installed.
 
-Para compilar durante o desenvolvimento:
+After building, **run `RemoteView.exe` once**. Only then is the internal key generated and the `RemoteView.key` file appears next to the executable.
+
+To build during development:
 
 ```powershell
 dotnet build -c Release
 ```
 
-Essa versão fica em `bin\Release\net8.0-windows\` e precisa do .NET 8 e dos outros arquivos da pasta para abrir.
+That version is in `bin\Release\net8.0-windows\` and needs .NET 8 and the other files in the folder to open.
 
 <details>
-<summary><strong>Organização do código</strong></summary>
+<summary><strong>Code layout</strong></summary>
 
-| Arquivo | O que faz |
+| File | What it does |
 | --- | --- |
-| `Program.cs` | Inicia o aplicativo e lê o parâmetro `--host` |
-| `MainForm.cs` | Janela principal e ícone da bandeja |
-| `SessionForm.cs` | Janela da sessão remota |
-| `HostService.cs` | Lado do computador controlado |
-| `ViewerSession.cs` | Lado de quem controla |
-| `Discovery.cs` | Descoberta de computadores na rede |
-| `Protocol.cs` | Mensagens trocadas entre os computadores |
-| `ScreenCapture.cs` | Captura da tela |
-| `FrameEncoder.cs` | Detecta e comprime o que mudou na tela |
-| `FrameCanvas.cs` | Monta e desenha a imagem recebida |
-| `InputInjector.cs` | Aplica mouse e teclado no computador controlado |
-| `InternalKey.cs` | Chave interna e autenticação |
-| `Firewall.cs` | Liberação das portas no Firewall do Windows |
-| `Lan.cs` | Verificação de endereços da rede local |
-| `Native.cs` | Chamadas à API do Windows |
-| `Theme.cs` | Cores, fontes e estilo da interface |
+| `Program.cs` | Starts the app and reads the `--host` argument |
+| `MainForm.cs` | Main window and tray icon |
+| `SessionForm.cs` | Remote session window |
+| `HostService.cs` | Side of the computer being controlled |
+| `ViewerSession.cs` | Side of the person controlling |
+| `Discovery.cs` | Discovery of computers on the network |
+| `Protocol.cs` | Messages exchanged between the computers |
+| `ScreenCapture.cs` | Screen capture |
+| `FrameEncoder.cs` | Detects and compresses what changed on the screen |
+| `FrameCanvas.cs` | Assembles and draws the received image |
+| `InputInjector.cs` | Applies mouse and keyboard on the controlled computer |
+| `InternalKey.cs` | Internal key and authentication |
+| `Firewall.cs` | Opens ports in Windows Firewall |
+| `Lan.cs` | Checks local network addresses |
+| `Native.cs` | Calls to the Windows API |
+| `Theme.cs` | Interface colors, fonts, and style |
 
 </details>
 
-<a id="problemas-comuns"></a>
+<a id="troubleshooting"></a>
 
-## 💡 Problemas comuns
-
-<details>
-<summary><strong>O outro computador não aparece na lista</strong></summary>
-
-- Confira se os dois estão na mesma rede e com o RemoteView aberto.
-- Confira se os dois têm a mesma chave interna. A lista só mostra computadores pareados.
-- Tente digitar o IP que aparece na janela do outro computador.
-
-</details>
+## 💡 Troubleshooting
 
 <details>
-<summary><strong>Aparece "Falha na conexão"</strong></summary>
+<summary><strong>The other computer does not appear in the list</strong></summary>
 
-- Se o botão **Ficar disponível** aparecer no outro computador, o acesso está desligado. Clique nele para ligar.
-- Só uma pessoa pode controlar cada computador por vez. Encerre a outra sessão, se houver.
-- Se você usa um antivírus com firewall próprio, libere nele o RemoteView ou as portas **47821 (TCP)** e **47822 (UDP)**.
+- Check that both are on the same network and that RemoteView is open.
+- Check that both have the same internal key. The list only shows paired computers.
+- Try typing the IP shown in the window of the other computer.
 
 </details>
 
 <details>
-<summary><strong>Aparece "Chave interna diferente"</strong></summary>
+<summary><strong>"Falha na conexão" appears</strong></summary>
 
-Refaça o [pareamento](#como-usar) com **Copiar chave interna** e **Colar chave interna**.
-
-</details>
-
-<details>
-<summary><strong>A imagem está lenta ou travando</strong></summary>
-
-- Abra os controles e reduza a **Escala** para 75% ou 50%.
-- Confira se a **Velocidade** está em **alta** ou **máxima**.
-- Se possível, use cabo de rede ou fique mais perto do roteador.
+- If the **Ficar disponível** button appears on the other computer, remote access is off. Click it to turn it on.
+- Only one person can control each computer at a time. End the other session, if there is one.
+- If you use antivirus software with its own firewall, allow RemoteView there, or open ports **47821 (TCP)** and **47822 (UDP)**.
 
 </details>
 
 <details>
-<summary><strong>Não encontro o ícone na bandeja</strong></summary>
+<summary><strong>"Chave interna diferente" appears</strong></summary>
 
-Clique na setinha **^** perto do relógio do Windows. Você também pode abrir o `RemoteView.exe` de novo, sem `--host`, para trazer a janela de volta.
+Repeat the [pairing](#how-to-use) with **Copiar chave interna** and **Colar chave interna**. If the key does not exist yet, run the app once to generate it. The steps are in [Internal key](#internal-key).
 
 </details>
 
-<a id="seguranca"></a>
+<details>
+<summary><strong>I cannot find the RemoteView.key file</strong></summary>
 
-## 🔒 Segurança
+That file is created only after `RemoteView.exe` is opened for the first time. Run the app, accept the administrator prompt, and look in the executable folder again. The steps are in [Internal key](#internal-key).
+
+</details>
+
+<details>
+<summary><strong>The image is slow or stuttering</strong></summary>
+
+- Open the controls and lower **Escala** to 75% or 50%.
+- Check that **Velocidade** is set to **alta** or **máxima**.
+- If possible, use a network cable or move closer to the router.
+
+</details>
+
+<details>
+<summary><strong>I cannot find the tray icon</strong></summary>
+
+Click the **^** arrow near the Windows clock. You can also open `RemoteView.exe` again, without `--host`, to bring the window back.
+
+</details>
+
+<a id="security"></a>
+
+## 🔒 Security
 
 > [!WARNING]
-> **Use o RemoteView apenas em redes de confiança.** A conexão é autenticada, mas os dados trafegam **sem criptografia**. Isso inclui a imagem da tela, o que você digita e o texto copiado.
+> **Use RemoteView only on trusted networks.** The connection is authenticated, but the data travels **without encryption**. That includes the screen image, what you type, and copied text.
 
-- **Guarde a chave interna como uma senha.** Quem tiver a chave e estiver na sua rede consegue controlar qualquer computador com o RemoteView aberto, com privilégios de administrador e sem pedir confirmação.
-- Não publique o `RemoteView.key` nem compartilhe a pasta que contém esse arquivo. Ele já está no `.gitignore`.
-- O aplicativo só aceita conexões de endereços de rede local.
-- As regras **RemoteView TCP** e **RemoteView UDP** continuam no Firewall do Windows depois que o aplicativo é fechado. Se parar de usar, você pode removê-las.
+- **Keep the internal key like a password.** Anyone who has the key and is on your network can control any computer with RemoteView open, with administrator privileges and without asking for confirmation.
+- The key is generated only when the app is run. It is not part of the code published on GitHub.
+- Do not publish `RemoteView.key` or share the folder that contains that file. It is already in `.gitignore`.
+- The app only accepts connections from local network addresses.
+- The **RemoteView TCP** and **RemoteView UDP** rules stay in Windows Firewall after the app is closed. If you stop using it, you can remove them.
 
-## 🚧 Limitações
+## 🚧 Limitations
 
-- Funciona somente na rede local, com endereços IPv4 privados (`10.x`, `172.16-31.x`, `192.168.x`) ou `169.254.x`.
-- A tela de bloqueio e os avisos de permissão do Windows (UAC) não podem ser controlados remotamente.
-- A tecla Windows e o <kbd>Alt</kbd> + <kbd>Tab</kbd> agem no computador local.
-- A área de transferência compartilhada aceita apenas texto.
-- Uma sessão por vez em cada computador controlado.
+- Works only on the local network, with private IPv4 addresses (`10.x`, `172.16-31.x`, `192.168.x`) or `169.254.x`.
+- The lock screen and Windows permission prompts (UAC) cannot be controlled remotely.
+- The Windows key and <kbd>Alt</kbd> + <kbd>Tab</kbd> act on the local computer.
+- The shared clipboard accepts text only.
+- One session at a time on each controlled computer.
 
 ---
 
 <div align="center">
-Feito em C# com .NET 8 e Windows Forms.
+Made with C# .NET 8 and Windows Forms.
 </div>
