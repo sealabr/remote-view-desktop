@@ -1,0 +1,11 @@
+bin/
+obj/
+publish/
+publish-fd/
+publish-small/
+.vs/
+*.user
+*.suo
+ui-preview.png
+frame-test.jpg
+RemoteView.key
